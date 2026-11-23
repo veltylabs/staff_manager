@@ -17,6 +17,8 @@ type Deps struct {
 	ValidateRUT func(string) (string, error)
 	Devices     DeviceReader
 	Registrar   DeviceRegistrar
+	Accounts    SignInAccounts    // da acceso a cada profesional que se guarda con su RUT; sin él, el profesional no puede entrar
+	Assignments DeviceAssignments // el PC de los boxes donde cada profesional tiene turno; sin él, solo cuentan las filas staff_device
 }
 type Module struct {
 	db          *orm.DB
@@ -27,6 +29,8 @@ type Module struct {
 	validateRUT func(string) (string, error)
 	devices     DeviceReader
 	registrar   DeviceRegistrar
+	accounts    SignInAccounts
+	assignments DeviceAssignments
 }
 
 func depErr(name string) error {
@@ -51,6 +55,8 @@ func New(db *orm.DB, deps Deps) (*Module, error) {
 		validateRUT: deps.ValidateRUT,
 		devices:     deps.Devices,
 		registrar:   deps.Registrar,
+		accounts:    deps.Accounts,
+		assignments: deps.Assignments,
 	}, nil
 }
 func (m *Module) IsTrustedIP(userID, ip string) bool {
@@ -74,7 +80,14 @@ func (m *Module) IsTrustedIP(userID, ip string) bool {
 	if err != nil {
 		return false
 	}
-	return sd.StaffId != ""
+	if sd.StaffId != "" {
+		return true // fila staff_device: el primer administrador y lo importado del sistema antiguo
+	}
+	if m.assignments == nil {
+		return false
+	}
+	uses, err := m.assignments.UsesDevice(m.tenantID, staff.Id, deviceID)
+	return err == nil && uses
 }
 func (m *Module) AssignDevice(staffID, deviceID string) error {
 	if staffID == "" || deviceID == "" {
@@ -132,6 +145,7 @@ func (m *Module) StaffByUser(tenantID, userID string) (staffID, name, specialty 
 	s := rows[0]
 	return s.Id, s.Name, s.Specialty, true, nil
 }
+
 // UserByStaff devuelve la cuenta de usuario de un profesional: el inverso de StaffByUser. found es false si el
 // profesional no existe o no tiene cuenta.
 // Ejemplo: userID, ok, err := m.UserByStaff("t1", "staff-1")

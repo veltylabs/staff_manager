@@ -1,6 +1,7 @@
 {
   "languages": ["es", "zh", "hi", "ar", "pt", "fr", "de", "ru"],
   "keys": {
+    "Add professional": ["Agregar profesional", "添加专业人员", "पेशेवर जोड़ें", "إضافة مختص", "Adicionar profissional", "Ajouter un professionnel", "Fachkraft hinzufügen", "Добавить специалиста"],
     "Role": ["", "", "", "", "", "", "", ""],
     "Rut": ["RUT", "税号 (RUT)", "आरयूटी", "رقم RUT", "", "", "", ""],
     "Specialty": ["Especialidad", "专科", "विशेषज्ञता", "التخصص", "Especialidade", "Spécialité", "Fachgebiet", "Специальность"],
