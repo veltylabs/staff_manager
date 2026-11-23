@@ -2,8 +2,6 @@ module github.com/veltylabs/staff_manager/stories
 
 go 1.26.8
 
-replace github.com/veltylabs/staff_manager => ../
-
 require (
 	github.com/veltylabs/staff_manager v0.1.220
 	webtyp.com/apptest v0.0.3
