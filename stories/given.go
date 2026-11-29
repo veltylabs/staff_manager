@@ -14,13 +14,39 @@ import (
 // crudToggle es el botón «+» de la lista (layout/crudview): abre una ficha nueva.
 const crudToggle = "cv-crudtoggle"
 
-// AddProfessional agrega un profesional en «Personal» con su RUT y su nombre, sin rol de permisos, desde la sesión
-// del administrador, y espera a verlo en la lista.
+// Given es lo que las historias de staff_manager necesitan de otros dominios, armado por la app.
+type Given struct {
+	SetUpAdmin       func(ses *apptest.Session)
+	AddSpecialty     func(admin *apptest.Session, prefix, name string)
+	AddService       func(admin *apptest.Session, sku, name, price string)
+	EnableForStaff   func(admin *apptest.Session, durationMin string)
+	OpenBooking      func(admin *apptest.Session)
+	PickSpecialty    func(admin *apptest.Session, specialty string)
+	PickServiceChip  func(admin *apptest.Session, service string)
+}
+
+// All son las historias de usuario del módulo de personal.
+var All = apptest.Stories[Given]{
+	CreateProfessionalAppearsInBooking,
+}
+
+// AddProfessional agrega un profesional activo en «Personal» con su RUT y su nombre, sin rol de permisos, desde la
+// sesión del administrador, y espera a verlo en la lista.
 func AddProfessional(admin *apptest.Session, rut, name string) {
+	AddProfessionalWithSpecialty(admin, rut, name, "")
+}
+
+// AddProfessionalWithSpecialty agrega un profesional activo en «Personal» con RUT, nombre y especialidad opcional.
+func AddProfessionalWithSpecialty(admin *apptest.Session, rut, name, specialty string) {
 	admin.OpenScreen(ui.ID)
 	admin.FindButton(crudToggle).Click()
 	admin.FindButton(crudToggle).ExpectState(widget.Open) // la ficha nueva ya está dibujada
 	admin.FillField(staffmanager.StaffMember_.Rut, rut)
+	admin.Check(staffmanager.StaffMember_.IsActive)
+	if specialty != "" {
+		admin.FillField(staffmanager.StaffMember_.Specialty, specialty)
+	}
 	admin.FillField(staffmanager.StaffMember_.Name, name)
 	admin.ExpectPageText(name)
+	admin.FindButton(crudToggle).Click() // cierra la ficha recién editada para dejar «+» listo si se agrega otro
 }
