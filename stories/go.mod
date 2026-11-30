@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/veltylabs/staff_manager v0.1.223
-	webtyp.com/apptest v0.0.4
+	webtyp.com/apptest v0.0.6
 	webtyp.com/components v0.8.81
 	webtyp.com/widget v0.6.54
 )
@@ -71,5 +71,3 @@ require (
 )
 
 replace github.com/veltylabs/staff_manager => ..
-
-replace webtyp.com/apptest => ../../../../webtyp/apptest
