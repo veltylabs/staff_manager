@@ -9,6 +9,7 @@
 | [TestReaders_RegisterFirstAdmin](../tests/test_readers_test.go) | `RegisterFirstAdmin` crea al administrador con las mismas reglas de RUT |
 | [TestUserByStaff](../tests/test_readers_test.go) | `UserByStaff` devuelve el usuario de un profesional del tenant |
 | [TestStaffSignIn_NewProfessionalGetsOwnAccount](../tests/test_staff_sign_in_test.go) | Un profesional nuevo queda con su propia cuenta de entrada (la de su RUT), nunca la de quien lo creó |
+| [TestStaffSignIn_InactiveSuspendsAccount](../tests/test_staff_sign_in_test.go) | Quitar «Activo» suspende la cuenta de entrada (cierra sus sesiones, no puede entrar); devolverlo la reactiva |
 | [TestTrust_DeviceFromAssignment](../tests/trust_assignment_test.go) | El profesional entra desde el PC del box donde tiene turno, y no desde otro |
 | [TestOccupantAreas_SpecialtyOfActiveStaff](../tests/occupant_areas_test.go) | El área (especialidad) de cada profesional activo, para filtrar en el mapa |
 | [TestTrust_IsTrustedIPDecisions](../tests/trust_test.go) | `IsTrustedIP` responde solo con el equipo asignado a una persona activa |

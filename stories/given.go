@@ -8,21 +8,25 @@ import (
 	staffmanager "github.com/veltylabs/staff_manager"
 	"github.com/veltylabs/staff_manager/ui"
 	"webtyp.com/apptest"
+	"webtyp.com/components/targetlist"
 	"webtyp.com/widget"
 )
 
 // crudToggle es el botón «+» de la lista (layout/crudview): abre una ficha nueva.
 const crudToggle = "cv-crudtoggle"
 
+// clsRow es una fila de la lista de «Personal» (layout/crudview dibuja la lista con targetlist).
+var clsRow = targetlist.NameTargetList.Class(targetlist.PartRow)
+
 // Given es lo que las historias de staff_manager necesitan de otros dominios, armado por la app.
 type Given struct {
-	SetUpAdmin       func(ses *apptest.Session)
-	AddSpecialty     func(admin *apptest.Session, prefix, name string)
-	AddService       func(admin *apptest.Session, sku, name, price string)
-	EnableForStaff   func(admin *apptest.Session, durationMin string)
-	OpenBooking      func(admin *apptest.Session)
-	PickSpecialty    func(admin *apptest.Session, specialty string)
-	PickServiceChip  func(admin *apptest.Session, service string)
+	SetUpAdmin      func(ses *apptest.Session)
+	AddSpecialty    func(admin *apptest.Session, prefix, name string)
+	AddService      func(admin *apptest.Session, sku, name, price string)
+	EnableForStaff  func(admin *apptest.Session, durationMin string)
+	OpenBooking     func(admin *apptest.Session)
+	PickSpecialty   func(admin *apptest.Session, specialty string)
+	PickServiceChip func(admin *apptest.Session, service string)
 }
 
 // All son las historias de usuario del módulo de personal.
@@ -49,4 +53,13 @@ func AddProfessionalWithSpecialty(admin *apptest.Session, rut, name, specialty s
 	admin.FillField(staffmanager.StaffMember_.Name, name)
 	admin.ExpectPageText(name)
 	admin.FindButton(crudToggle).Click() // cierra la ficha recién editada para dejar «+» listo si se agrega otro
+}
+
+// DeactivateProfessional quita la marca «Activo» del profesional llamado name en «Personal», desde la sesión del
+// administrador, como cuando alguien deja de trabajar en la clínica.
+func DeactivateProfessional(admin *apptest.Session, name string) {
+	admin.OpenScreen(ui.ID)
+	admin.Find(clsRow).WithText(name).Click()
+	admin.FindField(staffmanager.StaffMember_.Name).ExpectValue(name) // la ficha de esa persona quedó abierta
+	admin.Uncheck(staffmanager.StaffMember_.IsActive)
 }

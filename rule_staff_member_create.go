@@ -14,7 +14,24 @@ func (p *StaffMember) Create(a crud.CurrentUser, tx crud.Tx, m *Module) (crud.Ru
 	if err := m.giveSignIn(p); err != nil {
 		return crud.RuleAnswer{}, err
 	}
+	if !p.IsActive {
+		if err := m.syncSignIn(p.UserId, false); err != nil {
+			return crud.RuleAnswer{}, err
+		}
+	}
 	return crud.ApplyAndPublish(), nil
+}
+
+// syncSignIn deja la cuenta de entrada como dice «Activo»: inactivo → sus sesiones se cierran y no puede entrar;
+// activo → puede entrar de nuevo. Sin Deps.Accounts o sin cuenta no hay nada que cambiar.
+func (m *Module) syncSignIn(userID string, active bool) error {
+	if m.accounts == nil || userID == "" {
+		return nil
+	}
+	if active {
+		return m.accounts.ResumeSignIn(userID)
+	}
+	return m.accounts.SuspendSignIn(userID)
 }
 
 // giveSignIn pone en p la cuenta de entrada de su RUT. Sin Deps.Accounts la app no da acceso a su personal y el
