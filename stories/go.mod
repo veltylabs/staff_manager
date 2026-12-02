@@ -6,7 +6,7 @@ require (
 	github.com/veltylabs/staff_manager v0.1.223
 	webtyp.com/apptest v0.0.7
 	webtyp.com/components v0.8.83
-	webtyp.com/widget v0.6.54
+	webtyp.com/widget v0.6.57
 )
 
 require (

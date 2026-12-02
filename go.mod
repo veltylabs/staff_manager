@@ -4,7 +4,7 @@ go 1.26.8
 
 require (
 	webtyp.com/crud v0.0.22
-	webtyp.com/css v0.4.33
+	webtyp.com/css v0.4.35
 	webtyp.com/ddl v0.0.59
 	webtyp.com/dom v0.13.34
 	webtyp.com/events v0.1.15
@@ -20,7 +20,7 @@ require (
 	webtyp.com/time v0.6.7
 	webtyp.com/unixid v0.3.1
 	webtyp.com/view v0.6.95
-	webtyp.com/widget v0.6.52
+	webtyp.com/widget v0.6.57
 )
 
 require (
