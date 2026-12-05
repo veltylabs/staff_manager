@@ -3,10 +3,10 @@ module github.com/veltylabs/staff_manager/stories
 go 1.27.4
 
 require (
-	github.com/veltylabs/staff_manager v0.1.223
+	github.com/veltylabs/staff_manager v0.1.224
 	webtyp.com/apptest v0.0.10
-	webtyp.com/components v0.8.85
-	webtyp.com/widget v0.6.58
+	webtyp.com/components v0.8.86
+	webtyp.com/widget v0.6.59
 )
 
 require (
@@ -21,19 +21,20 @@ require (
 	webtyp.com/artifacts v0.1.1 // indirect
 	webtyp.com/await v0.1.2 // indirect
 	webtyp.com/base64 v0.0.6 // indirect
+	webtyp.com/buildassets v0.0.1 // indirect
 	webtyp.com/calendar v0.1.0 // indirect
 	webtyp.com/color v0.1.6 // indirect
 	webtyp.com/context v0.0.23 // indirect
 	webtyp.com/country v0.0.2 // indirect
 	webtyp.com/crud v0.0.22 // indirect
-	webtyp.com/css v0.4.37 // indirect
+	webtyp.com/css v0.4.38 // indirect
 	webtyp.com/dbus v0.1.1 // indirect
 	webtyp.com/ddl v0.0.59 // indirect
 	webtyp.com/definitioncheck v0.0.10 // indirect
 	webtyp.com/deploy v0.2.120 // indirect
 	webtyp.com/devbrowser v0.6.32 // indirect
 	webtyp.com/device v0.1.3 // indirect
-	webtyp.com/dom v0.13.34 // indirect
+	webtyp.com/dom v0.13.35 // indirect
 	webtyp.com/env v0.1.5 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.15 // indirect
@@ -44,11 +45,11 @@ require (
 	webtyp.com/fmt v1.0.5 // indirect
 	webtyp.com/font v0.0.5 // indirect
 	webtyp.com/goesm v0.1.3 // indirect
-	webtyp.com/html v0.0.34 // indirect
-	webtyp.com/icons v0.0.42 // indirect
-	webtyp.com/image v0.1.16 // indirect
+	webtyp.com/html v0.0.36 // indirect
+	webtyp.com/icons v0.0.47 // indirect
+	webtyp.com/image v0.1.27 // indirect
 	webtyp.com/input v0.2.7 // indirect
-	webtyp.com/js v0.1.10 // indirect
+	webtyp.com/js v0.1.11 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/keyring v0.2.10 // indirect
 	webtyp.com/lang v0.1.24 // indirect
@@ -63,14 +64,33 @@ require (
 	webtyp.com/router v0.5.15 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/sitec v0.2.119 // indirect
+	webtyp.com/sitec v0.2.120 // indirect
 	webtyp.com/storage v0.2.8 // indirect
-	webtyp.com/svg v0.3.43 // indirect
-	webtyp.com/time v0.6.7 // indirect
+	webtyp.com/svg v0.3.45 // indirect
+	webtyp.com/time v0.6.8 // indirect
 	webtyp.com/tinygo v1.0.2 // indirect
 	webtyp.com/unixid v0.3.1 // indirect
 	webtyp.com/view v0.6.95 // indirect
 	webtyp.com/webauthn v0.1.16 // indirect
+	webtyp.com/widgetstyle v0.0.2 // indirect
 )
 
 replace github.com/veltylabs/staff_manager => ..
+
+replace webtyp.com/widgetstyle => ../../../../webtyp/widgetstyle
+
+replace webtyp.com/widget => ../../../../webtyp/widget
+
+replace webtyp.com/css => ../../../../webtyp/css
+
+replace webtyp.com/buildassets => ../../../../webtyp/buildassets
+
+replace webtyp.com/dom => ../../../../webtyp/dom
+
+replace webtyp.com/svg => ../../../../webtyp/svg
+
+replace webtyp.com/html => ../../../../webtyp/html
+
+replace webtyp.com/fetch => ../../../../webtyp/fetch
+
+replace webtyp.com/time => ../../../../webtyp/time
