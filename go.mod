@@ -3,7 +3,7 @@ module github.com/veltylabs/staff_manager
 go 1.27.4
 
 require (
-	webtyp.com/crud v0.0.33
+	webtyp.com/crud v0.0.34
 	webtyp.com/css v0.4.38
 	webtyp.com/ddl v0.0.62
 	webtyp.com/dom v0.13.38
