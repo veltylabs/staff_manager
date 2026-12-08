@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/veltylabs/staff_manager v0.1.252
-	webtyp.com/apptest v0.0.12
+	webtyp.com/apptest v0.0.13
 	webtyp.com/components v0.8.95
 	webtyp.com/widget v0.6.60
 )
