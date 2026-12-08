@@ -3,7 +3,7 @@ module github.com/veltylabs/staff_manager/stories
 go 1.27.4
 
 require (
-	github.com/veltylabs/staff_manager v0.1.255
+	github.com/veltylabs/staff_manager v0.1.256
 	webtyp.com/apptest v0.0.13
 	webtyp.com/components v0.8.95
 	webtyp.com/widget v0.6.60
@@ -61,7 +61,7 @@ require (
 	webtyp.com/orm v0.12.45 // indirect
 	webtyp.com/postgres v0.4.48 // indirect
 	webtyp.com/pwa v0.2.24 // indirect
-	webtyp.com/router v0.5.20 // indirect
+	webtyp.com/router v0.5.22 // indirect
 	webtyp.com/screenshot v0.0.2 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
 	webtyp.com/sitec v0.2.125 // indirect
